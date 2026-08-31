@@ -366,18 +366,18 @@ If you can check all of those, your CLAUDE.md is ready to work.
 
 ---
 
-## Next: Customizing Your Coaches
+## Next: Your Coaches
 
-Once CLAUDE.md is solid, populate your `agents/coaches/` directory.
+`install.sh` already put framework-anchored coach files in `agents/coaches/`,
+each with a 應用層 section filled from your answers. To make them sharper:
 
-For each coach:
-1. Read their real work (books, interviews, podcasts)
-2. Write their voice and perspective
-3. Add 3-5 specific applications to your business
-4. List questions you'd ask them
-5. Add resources you reference
+1. Edit the 應用層 section as you learn what advice actually lands here.
+2. Drop real material into `agents/coaches/intel/<slug>/resources.md` — quotes,
+   frameworks, what worked and didn't. Coaches prefer `intel/` when it's there.
+3. Want a coach not in the pack? Ask Claude to research their methodology and
+   write a file in the same shape as `agents/coaches/hormozi.md`.
 
-Your coaches should sound like them, work for your business, and feel genuine.
+Never put invented metrics or client names in a coach file, or anywhere else.
 
 ---
 

@@ -1,166 +1,110 @@
 # Super Coach Installer
 
-Build a personalised AI coaching setup for Claude Code in a few minutes.
+A framework-anchored AI coaching board plus three skills, installed into a Claude
+Code project and tuned to one business.
 
-One script. Answer a short questionnaire about **you** (communication style, goals,
-voice) and your **business** (what it does, who it serves, your differentiator), and
-it generates a Claude Code config tailored to that business. Run it again for the
-next business. Nothing about anyone is baked into the script.
+Built on the model from EdwardAI's [外國教練團 pack](https://gist.github.com/edwardaitechhk-lang/df7132d2884fbe97e1bcc3eb2292e2d6):
+a routing table in `CLAUDE.md`, a forced read of the agent file, then an answer
+in that coach's framework and voice, anchored to your project's context.
 
-## What It Does
+## What it installs
 
-Asks a handful of questions, then generates:
-- **CLAUDE.md** — your Claude Code configuration (personal + business context)
-- **config.json** — machine-readable backup of your answers
-- **ROUTING-TABLE.md** — keyword triggers that route to the right coach/employee
-- **agents/coaches/** — one file per coach you picked, pre-framed around your business
-- **agents/employees/** — one file per AI employee you defined
+Into `./agents/` in the current project:
 
-## Quick Start
+- **10 coach files** (`agents/coaches/*.md`) — each with real signature frameworks
+  (10X Rule, Value Equation, Hook-Story-Offer, Straight Line, Purple Cow, RPM,
+  Five Types of Wealth, ...), a decision pattern, catchphrases, trigger keywords,
+  a reporting format, and an **應用層** section the installer fills with *this*
+  business's context.
+- **`agents/coaches/intel/<slug>/resources.md`** — a scaffold per coach for
+  material you collect over time; coaches prefer it when present.
+- **`AGENT-TEMPLATE.md`, `BUILD-YOUR-AGENTS.md`, `CLAUDE-ROUTING.md`** — how the
+  system works and how to grow your team.
+
+Into `~/.claude/skills/`:
+
+- **`/dream-team`** — 5 strategic archetypes + 3-4 coaches + your context → one plan
+- **`/create-agent`** — build a new AI employee, wired into the routing table
+- **`/setup-my-company`** — scaffold a fresh company project
+
+Into `./CLAUDE.md`:
+
+- the 🔴 強制攔截 forced-read rule
+- a routing table with one row per installed coach
+
+Existing files are never overwritten (use `--force` to replace).
+
+## Usage
+
+Run it from the business's project folder, by full path:
 
 ```bash
-bash install.sh
+cd ~/projects/my-business
+bash ~/path/to/super-coach-installer/install.sh
 ```
 
-If a `CLAUDE.md` already exists in the current directory, the installer reads it
-for sensible defaults (name, location, business name). Otherwise it just asks.
+**No `CLAUDE.md` yet** → it asks a few questions (name, business, what it does,
+who it sells to, differentiator, markets, language) and writes a full `CLAUDE.md`.
 
-Requires bash (3.2+, so stock macOS works) and standard Unix tools. No other dependencies.
+**`CLAUDE.md` exists** → augment mode: it asks only the business-context questions
+that feed the 應用層 sections, adds the coaches/skills, and appends the routing
+rule + table without touching your existing sections.
 
-## The Questions
+Then pick coaches (Enter = all 10), and restart Claude Code so everything loads.
 
-**About you:** name, location, languages, role, your #1 goal, communication style,
-whether you want to be called out, brand voice.
+### Flags
 
-**Your business:** name, type, what it does, target market, differentiator,
-geographic markets, communication language.
+| Flag | Effect |
+|---|---|
+| `--coaches=cardone,hormozi,godin` | skip the picker |
+| `--yes` | non-interactive, accept defaults (all coaches) |
+| `--force` | overwrite existing coach / skill files |
 
-**Coaches & employees:** pick from 9 coaches, optionally define AI employees
-(name + role) for recurring production work.
+## Coaches
 
-Everything lands in `./super-coach-setup/`. Re-running overwrites that directory,
-so copy anything you've hand-edited out first (or deploy it to your project).
+| Slug | Coach | Lens |
+|---|---|---|
+| `cardone` | Grant Cardone | visibility, outreach volume, follow-up |
+| `hormozi` | Alex Hormozi | offer design, value-based pricing |
+| `gary-vee` | Gary Vee | content, attention, distribution |
+| `brunson` | Russell Brunson | funnel, customer journey, Dream 100 |
+| `kennedy` | Dan Kennedy | direct-response copy, positioning |
+| `belfort` | Jordan Belfort | discovery calls, tonality, objections |
+| `godin` | Seth Godin | differentiation, smallest viable audience |
+| `tony-robbins` | Tony Robbins | state, execution, consistency |
+| `sahil-bloom` | Sahil Bloom | five types of wealth, energy, sustainability |
+| `jony-ive` | Jony Ive | design craft, simplicity, saying no |
 
-## What You Get
+Slugs match the routing table and `/dream-team`'s cast.
 
-### CLAUDE.md
-Your Claude Code configuration file with:
-- Business context (name, type, markets)
-- Language preferences
-- AI advisor board (coaches)
-- AI employees list
-- Working preferences and approach
-
-Place this at your project root or in `~/.claude/CLAUDE.md` for global use.
-
-### Routing Table
-Auto-triggers that fire when you mention keywords:
-- "Gary Vee" or "content strategy" → calls Gary Vee coach
-- "Hormozi" or "pricing" → calls Alex Hormozi coach
-- Scales to all your coaches and employees
-
-### Agent Files
-- `agents/coaches/` — one file per coach you picked, already framed around your
-  business (what it does, target market, differentiator, goal), with that coach's
-  "when to call me" list, key phrases, and an empty **Proof points** section for
-  you to fill with real numbers
-- `agents/employees/` — one file per AI employee you defined, with responsibilities,
-  boundaries, success metrics, and escalation rules
-
-## Coaches Available
-
-- **Grant Cardone** — Sales, scale, 10X mindset
-- **Alex Hormozi** — Offer design, pricing, value prop
-- **Gary Vee** — Content strategy, social media, algorithm
-- **Russell Brunson** — Funnels, conversion, customer journeys
-- **Dan Kennedy** — Copy, direct response, positioning
-- **Jordan Belfort** — Closing, objection handling, tonality
-- **Seth Godin** — Differentiation, positioning, brand
-- **Tony Robbins** — State, energy, execution, consistency
-- **Sahil Bloom** — 5 types of wealth, energy, frameworks
-
-Pick any subset. Press Enter to include all nine.
-
-## For Your Business
-
-Every generated file is filled in from your answers:
-- Your business name, type, and what it does
-- Your target market and differentiator
-- Your geographic markets and communication language
-- Only the coaches and employees you chose
-
-No example data, no placeholder company, no invented case studies. Where a real
-metric belongs, the file leaves a labelled blank for you to fill.
-
-## Next Steps After Installation
-
-1. **Review the setup**
-   ```bash
-   cat super-coach-setup/CLAUDE.md
-   cat super-coach-setup/ROUTING-TABLE.md
-   ```
-
-2. **Fill in the blanks**
-   - Each `agents/coaches/*.md` has a **Proof points** section and `[bracketed]`
-     placeholders. Fill them with real outcomes from real projects.
-   - Each `agents/employees/*.md` has `[bracketed]` responsibilities and metrics.
-
-3. **Deploy**
-   - Copy `CLAUDE.md` to your project root or `~/.claude/CLAUDE.md` for global use
-   - Move the `agents/` directory to your project root
-   - Tweak `ROUTING-TABLE.md` keywords to match how you actually talk
-
-4. **Version it** — commit the deployed setup with your project so it evolves alongside it.
-
-## File Structure
+## How a session works
 
 ```
-super-coach-setup/
-├── CLAUDE.md              # Your Claude Code config
-├── ROUTING-TABLE.md       # Keyword triggers
-├── config.json            # Backup of your answers
-└── agents/
-    ├── coaches/           # one <coach>.md per coach you picked
-    └── employees/         # one <name>.md per employee you defined
+你講嘢
+  └─ 關鍵字 match CLAUDE.md 路由表
+       └─ 🔴 Read agents/coaches/<slug>.md   (+ intel/<slug>/resources.md if any)
+            └─ 該教練嘅 framework + voice + 匯報格式
+                 └─ anchored to CLAUDE.md 嘅生意 context
 ```
 
-## For Multiple Businesses
+One business per project folder. Run the installer again in the next one.
 
-Run `install.sh` in each project directory. Each run produces its own
-`super-coach-setup/`. Keep one deployed setup per business, versioned in git.
+## Growing the team
 
-## Re-running
+- `/create-agent [role]` — new employee, deduped against existing agents, routed.
+- Ask Claude to research and write a new coach file in the same shape.
+- `/dream-team [question]` — the whole board on a real decision.
 
-Re-running **overwrites** `super-coach-setup/`. If you've hand-edited files there,
-deploy them to your project (or copy them out) first. The intended workflow is:
-generate once, deploy to your project, then edit the deployed copy directly.
+## Files in this repo
 
-## Troubleshooting
-
-**"Permission denied"**
-```bash
-chmod +x install.sh
-bash install.sh
 ```
-
-**Prompts not showing when piping answers** — prompts go to stderr by design so
-answer-capture stays clean; run it interactively to see them.
-
-## Philosophy
-
-- **Customisation** — tailored to one business per run, from your answers
-- **Honesty** — no fabricated metrics or client names in generated files
-- **Simplicity** — one bash script, works on stock macOS bash
-- **Reusability** — run it for every business you start
+install.sh
+assets/
+  coaches/*.md            the 10 generic framework-anchored profiles
+  templates/*.md          AGENT-TEMPLATE, BUILD-YOUR-AGENTS, CLAUDE-ROUTING
+skills/*.SKILL.md          the 3 skills (source of truth)
+```
 
 ## Credits
 
-Inspired by [EdwardAI's Foreign Coaches Package](https://gist.github.com/edwardaitechhk-lang/df7132d2884fbe97e1bcc3eb2292e2d6).
-
-Built for your business. Customized every time you run it.
-
----
-
-**Questions or feedback?** Open an issue at [github.com/imlcixd/super-coach-installer](https://github.com/imlcixd/super-coach-installer)
-
-**Ready to go?** Run `bash install.sh` and follow the prompts.
+Model and coach roster from EdwardAI's [外國教練團 12 Agent 學員安裝包](https://gist.github.com/edwardaitechhk-lang/df7132d2884fbe97e1bcc3eb2292e2d6).
