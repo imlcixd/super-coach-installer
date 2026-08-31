@@ -7,38 +7,38 @@ Real-world examples of how to use your Super Coach setup.
 ```bash
 $ bash install.sh
 
-# Prompts you answer:
-Name: Alex
-Location: Sydney, NSW
-Languages: English, Mandarin
-Roles: Founder/CEO, Freelancer/Solo
-Expertise: Strategic thinking, Sales & business development
-Primary Goal: Grow business/revenue/scale
-Tools: Notion, HubSpot, Figma
+# Questions you answer:
+Your name: Alex
+Your location: Sydney, Australia
+Languages you work in: English, Mandarin
+Your role(s): Founder/CEO
+Your #1 goal right now: Grow revenue and land enterprise clients
+Communication style: Mix, casual and direct
+Call you out when you're wrong? y
+Brand voice: Professional and credible, plain-spoken
 
-Communication Style: Mix - casual + direct
-Real Talk: Yes, call me out if I'm wrong
-Focus Areas: Strategic thinking, Practical execution, Growth & scaling
-Brand Voice: Professional (credible, polished)
-Approach: Iterative, Data-driven, Efficiency-focused
+Business name: TechFlow Solutions
+Type: SaaS / consulting
+What you do: We help Australian SMEs automate manual operations
+Who you sell to: Australian SMEs, 50-500 staff
+Your differentiator: We embed with your team instead of handing over a spec
+Geographic markets: Sydney, Melbourne, Brisbane
+Language: English
 
-Business Type: Startup/Early-stage
-Business Name: TechFlow Solutions
-Industry: SaaS / Consulting
-Description: Custom software solutions for SME automation
-Target Market: Australian SMEs, 50-500 employees
-Geographic Markets: Sydney, Melbourne, Brisbane
-
-Coaches: Gary Vee, Alex Hormozi, Grant Cardone, Seth Godin, Tony Robbins
-Custom Employees: AI-001 Emma (content writer), AI-002 Marcus (research analyst)
+Coaches: 3,2,1,7,8   (Gary Vee, Hormozi, Cardone, Godin, Robbins)
+Employees: Emma (content writer), Marcus (research analyst)
 
 # Output:
 Generated in ./super-coach-setup/
-├── CLAUDE.md (personalized to YOU)
-├── ROUTING-TABLE.md (with your keyword triggers)
-├── config.json (backup of all answers)
-└── agents/ (coach and employee templates)
+├── CLAUDE.md
+├── ROUTING-TABLE.md
+├── config.json
+└── agents/
+    ├── coaches/   (one file per coach, framed around TechFlow)
+    └── employees/ (one file per employee)
 ```
+
+See `SAMPLE-OUTPUT.md` for the full generated files from this exact run.
 
 ## Example 2: Triggering Coaches in Chat
 
@@ -167,21 +167,22 @@ Running `/dream-team [your question]` convenes your full advisory board:
 You're starting a different project with different goals. Re-run the installer:
 
 ```bash
+$ cd ~/projects/strategy-practice
 $ bash install.sh
 
-Name: Alex
-Location: Melbourne, VIC
-Roles: Consultant, Content Creator
-Primary Goal: Build personal brand/thought leadership
-Business Type: Freelance/Solo
-Business Name: Strategy Consulting Practice
-Industry: Management Consulting / Strategy
-Coaches: Seth Godin, Dan Kennedy, Russell Brunson, Tony Robbins
-Custom Employees: None (solo operation initially)
-Target Markets: Australian mid-market companies
+Your name: Alex
+Your location: Melbourne, Australia
+Your role(s): Consultant
+Your #1 goal: Build a thought-leadership brand
+Business name: Strategy Consulting Practice
+Type: Freelance / solo
+What you do: Positioning and go-to-market advice for mid-market firms
+Who you sell to: Australian mid-market companies, 200-2000 staff
+Coaches: 7,5,4,8   (Godin, Kennedy, Brunson, Robbins)
+Add employees? n
 
-# New super-coach-setup/ directory created with fully customized config
-# Previous setup untouched — each project lives independently
+# super-coach-setup/ is created fresh in THIS directory.
+# The setup in your other project directory is untouched.
 ```
 
 ## Example 7: Quarterly Review & Updates
@@ -220,32 +221,30 @@ cd super-coach-installer
 bash install.sh
 
 # They'll be asked:
-# - Who they are (location, languages, roles, expertise)
-# - Their working preferences (communication, real talk, focus)
-# - Their business context (if they have one)
-# - Which coaches they want (optional)
-# - Which employees they want (optional)
+# - Who they are (name, location, languages, role, goal)
+# - Working preferences (communication style, real talk, brand voice)
+# - Their business (what it does, who it serves, differentiator, markets)
+# - Which coaches they want
+# - Any AI employees they want
 
-# Output: Their own personalized CLAUDE.md + agents/
-# Each setup is fully independent
+# Output: their own CLAUDE.md + agents/, driven entirely by their answers
 ```
 
 ---
 
 ## Pro Tips
 
-1. **Version your setups** — Each project/business gets its own directory or repo branch
-2. **Iterate coaches** — Start with templates, flesh them out over time with real resources
-3. **Document employees** — Be specific about boundaries and responsibilities
-4. **Review quarterly** — Does your routing table still match your actual workflow?
-5. **Share with your team** — If you have collaborators, they can use the same setup
+1. **Version your setups** — deploy the generated files into each project and commit them there
+2. **Fill the blanks** — the coach files ship with `[bracketed]` gaps and a Proof points section; put real numbers in
+3. **Document employees** — be specific about the recurring output and the one metric that matters
+4. **Review quarterly** — does your routing table still match how you actually talk?
+5. **Re-run per business** — one run, one business; don't try to cram several into one setup
 
 ## Questions?
 
 Refer back to:
-- `README.md` — Full installation and next steps
-- `ROUTING-TABLE.md` — Your specific coach/employee triggers
-- `agents/coaches/EXAMPLE-COACH.md` — Coach template structure
-- `agents/employees/EMPLOYEE-TEMPLATE.md` — Employee template structure
+- `README.md` — installation and next steps
+- `SAMPLE-OUTPUT.md` — a full set of generated files
+- `CLAUDE-BUILDING-GUIDE.md` — how to write a strong CLAUDE.md
 
 Run `bash install.sh` again anytime you want a fresh setup.

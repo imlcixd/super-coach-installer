@@ -252,11 +252,15 @@ One Word: successful
 
 **Example (strong):**
 ```
-Business: ABC Company
+Business: [Your Company]
 Type: Brand Management
-Description: Design and engineering firm specializing in 3D Modelling, mechanical design, digital solutions, and BIM management. Key clients: Lendlease, Doma, Fredon.
+Description: Design and engineering firm specialising in 3D modelling, mechanical design, digital solutions, and BIM management. Serves tier-1 builders and developers.
 Markets: Canberra ACT, Sydney NSW, Melbourne VIC
 ```
+
+Keep real client names out of a CLAUDE.md that lives in a public or shared repo.
+Describe the *type* of client instead ("tier-1 builders"), and only name a client
+in private notes once you have their permission.
 
 **Example (weak):**
 ```

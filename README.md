@@ -1,16 +1,20 @@
 # Super Coach Installer
 
-Build your personalized AI coaching system in 10 minutes.
+Build a personalised AI coaching setup for Claude Code in a few minutes.
 
-An interactive setup tool that generates a customized Claude Code configuration tailored to **you** (personal preferences, communication style, goals) and your **business** (name, type, coaches, markets).
+One script. Answer a short questionnaire about **you** (communication style, goals,
+voice) and your **business** (what it does, who it serves, your differentiator), and
+it generates a Claude Code config tailored to that business. Run it again for the
+next business. Nothing about anyone is baked into the script.
 
 ## What It Does
 
-Runs a two-part questionnaire, then generates:
-- **CLAUDE.md** — your personalized Claude Code configuration (personal + business context)
-- **config.json** — backup of all your answers (searchable, editable)
-- **ROUTING-TABLE.md** — automatic coach/employee triggers
-- **Agent templates** — ready-to-customize coach and employee files
+Asks a handful of questions, then generates:
+- **CLAUDE.md** — your Claude Code configuration (personal + business context)
+- **config.json** — machine-readable backup of your answers
+- **ROUTING-TABLE.md** — keyword triggers that route to the right coach/employee
+- **agents/coaches/** — one file per coach you picked, pre-framed around your business
+- **agents/employees/** — one file per AI employee you defined
 
 ## Quick Start
 
@@ -18,25 +22,24 @@ Runs a two-part questionnaire, then generates:
 bash install.sh
 ```
 
-Follow the prompts:
+If a `CLAUDE.md` already exists in the current directory, the installer reads it
+for sensible defaults (name, location, business name). Otherwise it just asks.
 
-**Part 1: About You (5 min)**
-1. Your name, location, languages
-2. Current roles and expertise
-3. Primary goal and tools
-4. Communication style and real talk preference
-5. Focus areas and priorities
-6. Brand voice and approach
+Requires bash (3.2+, so stock macOS works) and standard Unix tools. No other dependencies.
 
-**Part 2: Your Business (5 min)**
-1. Language preference for this business
-2. Business type and name
-3. Business description
-4. Choose which coaches to include
-5. Add custom AI employees (optional)
-6. Specify target markets
+## The Questions
 
-Done. All files appear in `./super-coach-setup/`
+**About you:** name, location, languages, role, your #1 goal, communication style,
+whether you want to be called out, brand voice.
+
+**Your business:** name, type, what it does, target market, differentiator,
+geographic markets, communication language.
+
+**Coaches & employees:** pick from 9 coaches, optionally define AI employees
+(name + role) for recurring production work.
+
+Everything lands in `./super-coach-setup/`. Re-running overwrites that directory,
+so copy anything you've hand-edited out first (or deploy it to your project).
 
 ## What You Get
 
@@ -56,10 +59,13 @@ Auto-triggers that fire when you mention keywords:
 - "Hormozi" or "pricing" → calls Alex Hormozi coach
 - Scales to all your coaches and employees
 
-### Agent Templates
-- `agents/coaches/` — Coach files (one per coach)
-- `agents/employees/` — Custom AI employee files
-- Example templates showing structure and voice
+### Agent Files
+- `agents/coaches/` — one file per coach you picked, already framed around your
+  business (what it does, target market, differentiator, goal), with that coach's
+  "when to call me" list, key phrases, and an empty **Proof points** section for
+  you to fill with real numbers
+- `agents/employees/` — one file per AI employee you defined, with responsibilities,
+  boundaries, success metrics, and escalation rules
 
 ## Coaches Available
 
@@ -72,15 +78,19 @@ Auto-triggers that fire when you mention keywords:
 - **Seth Godin** — Differentiation, positioning, brand
 - **Tony Robbins** — State, energy, execution, consistency
 - **Sahil Bloom** — 5 types of wealth, energy, frameworks
-- **Custom** — Add your own coaches
+
+Pick any subset. Press Enter to include all nine.
 
 ## For Your Business
 
-Each generated file is customized for:
-- Your business name, type, and description
-- Your target markets (Sydney, Melbourne, Australia-wide, etc.)
-- Your language (English or Cantonese 粵語)
-- Your specific coaches and employees
+Every generated file is filled in from your answers:
+- Your business name, type, and what it does
+- Your target market and differentiator
+- Your geographic markets and communication language
+- Only the coaches and employees you chose
+
+No example data, no placeholder company, no invented case studies. Where a real
+metric belongs, the file leaves a labelled blank for you to fill.
 
 ## Next Steps After Installation
 
@@ -90,89 +100,58 @@ Each generated file is customized for:
    cat super-coach-setup/ROUTING-TABLE.md
    ```
 
-2. **Customize coaches**
-   - Open `agents/coaches/EXAMPLE-COACH.md`
-   - Create one file per coach with their voice, applications, and resources
-   - Use this as your template
+2. **Fill in the blanks**
+   - Each `agents/coaches/*.md` has a **Proof points** section and `[bracketed]`
+     placeholders. Fill them with real outcomes from real projects.
+   - Each `agents/employees/*.md` has `[bracketed]` responsibilities and metrics.
 
-3. **Add custom employees** (if selected)
-   - Edit `agents/employees/EMPLOYEE-TEMPLATE.md`
-   - Create one file per employee (content writer, researcher, designer, etc.)
-   - Specify their responsibilities and boundaries
+3. **Deploy**
+   - Copy `CLAUDE.md` to your project root or `~/.claude/CLAUDE.md` for global use
+   - Move the `agents/` directory to your project root
+   - Tweak `ROUTING-TABLE.md` keywords to match how you actually talk
 
-4. **Deploy**
-   - Copy `CLAUDE.md` to your project or `~/.claude/CLAUDE.md` for global use
-   - Move `agents/` directory to your project root
-   - Update `ROUTING-TABLE.md` with your specific auto-triggers
-
-5. **Push to GitHub**
-   ```bash
-   cd super-coach-setup
-   git init
-   git add .
-   git commit -m "Initial super-coach setup"
-   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-   git push -u origin main
-   ```
+4. **Version it** — commit the deployed setup with your project so it evolves alongside it.
 
 ## File Structure
 
 ```
 super-coach-setup/
 ├── CLAUDE.md              # Your Claude Code config
-├── ROUTING-TABLE.md       # Auto-trigger keywords
+├── ROUTING-TABLE.md       # Keyword triggers
 ├── config.json            # Backup of your answers
 └── agents/
-    ├── coaches/
-    │   ├── EXAMPLE-COACH.md
-    │   └── intel/         # Resources directory
-    └── employees/
-        └── EMPLOYEE-TEMPLATE.md
+    ├── coaches/           # one <coach>.md per coach you picked
+    └── employees/         # one <name>.md per employee you defined
 ```
 
-## For Multiple Projects
+## For Multiple Businesses
 
-Run `install.sh` multiple times for different projects. Each will generate its own `super-coach-setup/` directory.
+Run `install.sh` in each project directory. Each run produces its own
+`super-coach-setup/`. Keep one deployed setup per business, versioned in git.
 
-Pro tip: Keep one setup per business or project, version it in git, and iterate.
+## Re-running
 
-## Language Support
-
-- **English** — Full English CLAUDE.md and defaults
-- **Cantonese (粵語)** — Includes Cantonese context, romanized for clarity
-
-The installer itself is in English, but your generated config will match your language preference.
-
-## Customization
-
-After installation, edit files directly:
-- **CLAUDE.md** — Update working preferences, goals, add sections
-- **ROUTING-TABLE.md** — Add new triggers, refine keywords
-- **agents/** — Write out full coach files, employee specs
-
-Changes persist across installs (the script doesn't overwrite existing files by default).
+Re-running **overwrites** `super-coach-setup/`. If you've hand-edited files there,
+deploy them to your project (or copy them out) first. The intended workflow is:
+generate once, deploy to your project, then edit the deployed copy directly.
 
 ## Troubleshooting
 
-**"Permission denied" error**
+**"Permission denied"**
 ```bash
 chmod +x install.sh
 bash install.sh
 ```
 
-**Already ran it, want to re-run?**
-The script creates `super-coach-setup/` — delete it or rename it, then run again.
-
-**Want to skip certain questions?**
-Edit the generated `config.json` directly, then rebuild files as needed.
+**Prompts not showing when piping answers** — prompts go to stderr by design so
+answer-capture stays clean; run it interactively to see them.
 
 ## Philosophy
 
-This tool embodies:
-- **Customization** — Not one-size-fits-all; tailored to your business and language
-- **Iteration** — Run it multiple times, refine over time
-- **Simplicity** — Bash script, no dependencies beyond git
-- **Reusability** — Use this setup across all your future projects
+- **Customisation** — tailored to one business per run, from your answers
+- **Honesty** — no fabricated metrics or client names in generated files
+- **Simplicity** — one bash script, works on stock macOS bash
+- **Reusability** — run it for every business you start
 
 ## Credits
 
