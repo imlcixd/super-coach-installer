@@ -8,7 +8,7 @@ description: 一鍵起你嘅 AI 公司 project 骨架 — CLAUDE.md、agents/、
 ## 用途
 
 由零起一個 AI 公司 project 結構。
-**已經跟課程 2.1 寫好 `CLAUDE.md` 嘅人唔使行呢個** —— 直接開 `agents/` 加員工就得。
+**已經有 `CLAUDE.md` 嘅人唔使行呢個** —— 直接開 `agents/` 加員工就得。
 
 ## 執行流程
 
