@@ -12,6 +12,11 @@
 #   cd ~/projects/my-other-business
 #   bash /path/to/super-coach-installer/install.sh
 #
+# On Cheuk's Mac there is a launcher on PATH, so from any project folder just run:
+#   super-coach                 (add --yes / --coaches=a,b / --force as needed)
+# The launcher lives at ~/.local/bin/super-coach and points at the local clone,
+# so the private GitHub repo is never contacted.
+#
 # Nothing about any person is baked into this script. Compatible with bash 3.2
 # (stock macOS). No `set -e` (it would abort the questionnaire on the last read).
 
@@ -29,7 +34,10 @@ for a in "$@"; do
         --yes|-y) ASSUME_YES=1 ;;
         --coaches=*) COACHES_ARG="${a#--coaches=}" ;;
         -h|--help)
-            grep '^#' "$0" | sed 's/^# \{0,1\}//' | sed '1d'
+            awk 'NR==1{next}
+                 /^#/{sub(/^# ?/,""); print; seen=1; next}
+                 !seen && /^[[:space:]]*$/{next}
+                 {exit}' "$0"
             exit 0 ;;
     esac
 done
